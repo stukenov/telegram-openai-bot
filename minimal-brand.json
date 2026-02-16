@@ -1,0 +1,201 @@
+{
+    "spec_version": "1.0",
+    "name": "Minimal/Plain-HTML",
+    "intent": "Zero-ornament, text-first UI. No JS, no external fonts, no colors beyond default link blue and grayscale borders.",
+    "determinism": {
+      "MUST": [
+        "Use ONLY semantic HTML5 elements",
+        "Use ONLY system font stack",
+        "No external assets (fonts, icons, JS, images) unless content demands",
+        "Single-column layout with fixed max-width",
+        "Blue links with underline by default",
+        "1px solid light-gray borders for tables, inputs",
+        "No shadows, no gradients, no rounded corners",
+        "No animations, transitions or motion",
+        "Color palette restricted to black/white/grays + link-blue"
+      ],
+      "MUST_NOT": [
+        "No JavaScript",
+        "No CSS frameworks or resets",
+        "No custom colors beyond tokens below",
+        "No border-radius",
+        "No box-shadow, text-shadow, filters",
+        "No background images or gradients",
+        "No icons or SVG decoration",
+        "No absolute positioning for layout"
+      ]
+    },
+    "tokens": {
+      "font": {
+        "family": "system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif",
+        "mono_family": "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace",
+        "size_root_px": 16,
+        "line_height": 1.5,
+        "weights": { "regular": 400, "bold": 700 }
+      },
+      "color": {
+        "text": "#000000",
+        "muted": "#555555",
+        "background": "#FFFFFF",
+        "border": "#CCCCCC",
+        "link": "blue",
+        "link_hover_underline": true
+      },
+      "space_px": { "xxs": 4, "xs": 8, "sm": 12, "md": 16, "lg": 24, "xl": 32 },
+      "sizing": { "content_max_width_px": 640, "field_min_height_px": 32 },
+      "border": { "width_px": 1, "style": "solid", "radius_px": 0 }
+    },
+    "layout": {
+      "page": {
+        "max_width_token": "sizing.content_max_width_px",
+        "center": true,
+        "margin_block": "space_px.lg",
+        "padding_inline": "space_px.md",
+        "background": "color.background"
+      },
+      "flow": {
+        "stack_gap_token": "space_px.md",
+        "headings_tight": true
+      }
+    },
+    "typography": {
+      "h1": { "size_rem": 1.6, "margin_block_end": "space_px.sm" },
+      "h2": { "size_rem": 1.3, "margin_block_start": "space_px.lg", "margin_block_end": "space_px.xs" },
+      "p":  { "margin_block": "space_px.sm" },
+      "code": { "family": "font.mono_family", "background": "#F6F6F6", "padding_px": 2 }
+    },
+    "components": {
+      "link": {
+        "html": "a",
+        "style": { "color": "color.link", "underline": true, "hover_underline": false },
+        "states": { "visited_color": "color.link", "focus_outline": "1px dotted currentColor" }
+      },
+      "button": {
+        "html": "button[type=button|submit]",
+        "style": {
+          "display": "block",
+          "width": "100%",
+          "padding_block_px": 6,
+          "padding_inline_px": 8,
+          "border": "border",
+          "background": "transparent",
+          "color": "color.text"
+        }
+      },
+      "input": {
+        "html": "input, textarea, select",
+        "style": {
+          "width": "100%",
+          "min_height_px": "sizing.field_min_height_px",
+          "padding_inline_px": 8,
+          "padding_block_px": 6,
+          "border": "border",
+          "background": "color.background",
+          "color": "color.text"
+        },
+        "states": {
+          "focus_outline": "1px dotted currentColor",
+          "invalid_border_color": "#AA0000"
+        }
+      },
+      "form": {
+        "html": "form",
+        "layout": { "stack_gap_token": "space_px.sm", "fieldset_border": "border" },
+        "label": { "display": "block", "margin_block_end": "space_px.xs" }
+      },
+      "table": {
+        "html": "table, thead, tbody, th, td",
+        "style": {
+          "width": "100%",
+          "border_collapse": "collapse",
+          "cell_border": "border",
+          "cell_padding_px": 8,
+          "header_font_weight": "font.weights.bold"
+        }
+      },
+      "section": {
+        "html": "section, article",
+        "style": { "margin_block_start": "space_px.lg" }
+      },
+      "footer": {
+        "html": "footer",
+        "style": { "color": "color.muted", "font_size_rem": 0.9, "margin_block_start": "space_px.lg" }
+      }
+    },
+    "accessibility": {
+      "MUST": [
+        "All interactive elements keyboard-focusable",
+        "Use <label for> with inputs",
+        "Use landmark elements: header/main/nav/footer",
+        "Contrast ratio >= 4.5:1 (black on white satisfies this)",
+        "Do not convey information by color alone"
+      ],
+      "focus_style": { "outline": "1px dotted currentColor", "offset_px": 2 }
+    },
+    "content_rules": {
+      "headings": "H1 appears once per page; H2 divides sections; no H3+ unless necessary",
+      "lists": "Use ul/ol for lists; no custom bullets",
+      "copy": "Plain, concise, sentence case"
+    },
+    "performance_budget": {
+      "css_max_inline_bytes": 4000,
+      "http_requests": 1,
+      "total_transfer_kb": 10
+    },
+    "export_css_contract": {
+      "css_variables": {
+        "--font-family": "{font.family}",
+        "--font-mono": "{font.mono_family}",
+        "--line-height": "{font.line_height}",
+        "--color-text": "{color.text}",
+        "--color-muted": "{color.muted}",
+        "--color-bg": "{color.background}",
+        "--color-border": "{color.border}",
+        "--color-link": "{color.link}",
+        "--space-xxs": "{space_px.xxs}px",
+        "--space-xs": "{space_px.xs}px",
+        "--space-sm": "{space_px.sm}px",
+        "--space-md": "{space_px.md}px",
+        "--space-lg": "{space_px.lg}px",
+        "--space-xl": "{space_px.xl}px",
+        "--content-max": "{sizing.content_max_width_px}px",
+        "--field-min-h": "{sizing.field_min_height_px}px",
+        "--border-w": "{border.width_px}px"
+      },
+      "css_snippet": "body{font-family:var(--font-family);line-height:var(--line-height);color:var(--color-text);background:var(--color-bg);margin:var(--space-lg) auto;max-width:var(--content-max);padding:0 var(--space-md)}h1{font-size:1.6rem;margin:0 0 var(--space-sm)}h2{font-size:1.3rem;margin:var(--space-lg) 0 var(--space-xs)}p{margin:var(--space-sm) 0}a{color:var(--color-link);text-decoration:underline}a:hover{text-decoration:none}table{width:100%;border-collapse:collapse}th,td{border:var(--border-w) solid var(--color-border);padding:var(--space-xs);text-align:left}form{border:var(--border-w) solid var(--color-border);padding:var(--space-md);margin:0 0 var(--space-lg)}label{display:block;margin:0 0 var(--space-xs)}input,textarea,select,button{width:100%;min-height:var(--field-min-h);padding:6px 8px;box-sizing:border-box;border:var(--border-w) solid var(--color-border);background:var(--color-bg);color:var(--color-text)}button{background:transparent}footer{margin-top:var(--space-lg);font-size:.9rem;color:var(--color-muted)}:focus{outline:1px dotted currentColor;outline-offset:2px}"
+    },
+    "html_contract": {
+      "skeleton": [
+        "<!DOCTYPE html>",
+        "<html lang=\"en\">",
+        "<head>",
+        "  <meta charset=\"UTF-8\" />",
+        "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />",
+        "  <title>{{PAGE_TITLE}}</title>",
+        "  <style>{{INLINE_CSS_FROM_export_css_contract.css_snippet}}</style>",
+        "</head>",
+        "<body>",
+        "  <main>",
+        "    <h1>{{H1}}</h1>",
+        "    {{CONTENT_BLOCKS}}",
+        "  </main>",
+        "  <footer>{{FOOTER_TEXT}}</footer>",
+        "</body>",
+        "</html>"
+      ],
+      "form_block": [
+        "<form method=\"{{METHOD}}\" action=\"{{ACTION}}\">",
+        "  <label>{{LABEL_EMAIL}}<input type=\"email\" name=\"email\" required></label>",
+        "  <label>{{LABEL_PASSWORD}}<input type=\"password\" name=\"password\" required></label>",
+        "  <button type=\"submit\">{{SUBMIT_TEXT}}</button>",
+        "</form>"
+      ],
+      "table_block": [
+        "<table>",
+        "  <thead><tr>{{TH_CELLS}}</tr></thead>",
+        "  <tbody>{{TR_ROWS}}</tbody>",
+        "</table>"
+      ]
+    }
+  }
+  
